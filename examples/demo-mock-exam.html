@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{TITLE}</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    background: #f5f6f8; color: #222; margin: 0;
+    padding: 24px 16px 60px; line-height: 1.75; font-size: 15px;
+  }
+  .wrap { max-width: 940px; margin: 0 auto; background: #fff; padding: 34px 40px 48px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+
+  h1 { font-size: 23px; color: #1f4e79; margin: 0 0 6px; }
+  .sub { color: #6b7a89; font-size: 13.5px; margin-bottom: 20px; }
+  h2 {
+    font-size: 17px; color: #2b5c8a; margin: 32px 0 6px;
+    padding-bottom: 7px; border-bottom: 2px solid #dce6f0;
+    page-break-after: avoid;
+  }
+  h2 .cnt { font-size: 12px; color: #8a97a5; font-weight: normal; margin-left: 8px; }
+  h3 { font-size: 14px; color: #5a7186; margin: 18px 0 4px; }
+
+  .notice {
+    background: #fdf6ec; border-left: 4px solid #d68910;
+    padding: 11px 16px; margin: 0 0 22px; font-size: 13.5px; color: #6b4a12;
+  }
+  .notice b { color: #8a5a0a; }
+
+  .paper-head {
+    border: 1px solid #dde3ea; background: #fafbfc;
+    padding: 12px 18px; margin: 0 0 18px; font-size: 13.5px; color: #44586b;
+  }
+
+  .q { padding: 10px 0 6px; border-bottom: 1px dashed #e6ebf0; page-break-inside: avoid; }
+  .q:last-child { border-bottom: 0; }
+  .stem { font-size: 14.5px; color: #1f2d3d; }
+  .no { color: #2b5c8a; font-weight: 700; margin-right: 6px; }
+  .score { color: #8a97a5; font-size: 12.5px; margin-left: 6px; }
+  .opts { margin: 6px 0 4px 24px; font-size: 14px; color: #34475a; }
+  .opts div { margin: 2px 0; }
+  .opts b { color: #2b5c8a; font-weight: 600; margin-right: 4px; }
+
+  details { margin: 4px 0 2px 24px; }
+  summary {
+    cursor: pointer; list-style: none; display: inline-block;
+    font-size: 12.5px; color: #2b5c8a; background: #eef5fa;
+    border: 1px solid #d3e3ef; border-radius: 3px; padding: 1px 10px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { background: #e4eff8; }
+  .ans {
+    margin-top: 5px; padding: 8px 13px; font-size: 13.5px;
+    background: #f5fbf7; border-left: 3px solid #2e7d4f; color: #23543a;
+  }
+  .ans .k { font-weight: 700; color: #1e5a35; }
+  .ans .why { color: #4a6b58; }
+  .ans ul { margin: 4px 0; padding-left: 20px; }
+
+  code {
+    font-family: Consolas, "Courier New", monospace; font-size: 12.8px;
+    background: #eef2f6; color: #b03a2e; border-radius: 3px; padding: 1px 5px;
+  }
+  .ans code { background: #e6f2ea; color: #1e5a35; }
+
+  pre.codeblock {
+    background: #f6f8fa; border: 1px solid #e2e8ef; border-left: 3px solid #2b5c8a;
+    border-radius: 3px; padding: 10px 13px; overflow-x: auto; margin: 6px 0 0;
+    font-family: Consolas, "Courier New", monospace; font-size: 12.8px; line-height: 1.6;
+  }
+  pre.codeblock code { background: none; color: #1f2d3d; padding: 0; }
+
+  .lines { margin: 10px 0 0 24px; }
+  .lines div { border-bottom: 1px solid #dfe5eb; height: 26px; }
+
+  footer { margin-top: 38px; padding-top: 15px; border-top: 1px dashed #d5dbe1; color: #8a8a8a; font-size: 12.5px; }
+
+  @media print {
+    body { background: #fff; padding: 0; font-size: 10.5pt; }
+    .wrap { box-shadow: none; padding: 0; max-width: 100%; }
+    .notice { border: 1px solid #ccc; background: #fff; }
+    details > .ans { display: none; }
+    details summary { display: none; }
+    .q { page-break-inside: avoid; }
+    @page { margin: 14mm; }
+  }
+  @media (max-width: 700px) {
+    .wrap { padding: 20px 16px 34px; }
+    .opts, details, .lines { margin-left: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>示例：周考模拟卷</h1>
+  <div class="sub">纯虚构示例数据 · 仅用于演示卷面结构与答案折叠效果</div>
+
+  <div class="notice">
+    <b>关于示例</b>：本页 4 道单选、1 道简答、1 道编程题全部由演示数据构成，不对应任何真实课程或考试。
+  </div>
+
+  <div class="paper-head">
+    <div><b>一、单项选择题</b>　4 题 × 3 分 = 12 分　　<b>二、简答题</b>　1 题 = 6 分　　<b>三、编程题</b>　1 题 = 10 分</div>
+    <div style="margin-top:7px">演示要点：题干只考一个点，干扰项全部属于同一知识族</div>
+    <div style="margin-top:4px;color:#7a8794;font-size:13px">答案默认折叠，点击「查看答案」展开</div>
+  </div>
+
+  <h2>一、单项选择题<span class="cnt">每题 3 分</span></h2>
+
+  <div class="q">
+    <div class="stem"><span class="no">1.</span>下列变量定义<b>错误</b>的是？<span class="score">（3 分）</span></div>
+    <div class="opts">
+      <div><b>A.</b> <code>int a;</code></div>
+      <div><b>B.</b> <code>double b = 4.5;</code></div>
+      <div><b>C.</b> <code>boolean c = true;</code></div>
+      <div><b>D.</b> <code>short s = 9.8;</code></div>
+    </div>
+    <details><summary>查看答案</summary><div class="ans"><span class="k">答案：D</span><br><span class="why">9.8 是 double 字面量，赋给 short 会损失精度，必须强转 <code>(short) 9.8</code>。A、B、C 都是合法声明。</span></div></details>
+  </div>
+
+  <div class="q">
+    <div class="stem"><span class="no">2.</span><code>System.out.println("5" + 2);</code> 的输出是？<span class="score">（3 分）</span></div>
+    <div class="opts">
+      <div><b>A.</b> <code>52</code></div>
+      <div><b>B.</b> <code>7</code></div>
+      <div><b>C.</b> <code>2</code></div>
+      <div><b>D.</b> 编译错误</div>
+    </div>
+    <details><summary>查看答案</summary><div class="ans"><span class="k">答案：A</span><br><span class="why">String 参与的 <code>+</code> 是字符串拼接，不是算术加法。注意顺序：<code>2 + 5 + ""</code> 才是 <code>"7"</code>。</span></div></details>
+  </div>
+
+  <div class="q">
+    <div class="stem"><span class="no">3.</span>以下哪个循环结构<b>至少执行一次</b>循环体？<span class="score">（3 分）</span></div>
+    <div class="opts">
+      <div><b>A.</b> <code>for</code></div>
+      <div><b>B.</b> <code>while</code></div>
+      <div><b>C.</b> <code>do-while</code></div>
+      <div><b>D.</b> <code>switch</code></div>
+    </div>
+    <details><summary>查看答案</summary><div class="ans"><span class="k">答案：C</span><br><span class="why">do-while 先执行后判断，条件不成立也执行一次。<code>switch</code> 不是循环，是选择结构——这是常见干扰项。</span></div></details>
+  </div>
+
+  <div class="q">
+    <div class="stem"><span class="no">4.</span><code>switch</code> 语句<b>不支持</b>下列哪种类型？<span class="score">（3 分）</span></div>
+    <div class="opts">
+      <div><b>A.</b> <code>int</code></div>
+      <div><b>B.</b> <code>double</code></div>
+      <div><b>C.</b> <code>char</code></div>
+      <div><b>D.</b> <code>String</code></div>
+    </div>
+    <details><summary>查看答案</summary><div class="ans"><span class="k">答案：B</span><br><span class="why">支持 byte / short / char / int / String / 枚举，<b>不支持 long 和浮点</b>。</span></div></details>
+  </div>
+
+  <h2>二、简答题<span class="cnt">6 分</span></h2>
+
+  <div class="q">
+    <div class="stem"><span class="no">1.</span>简述基本数据类型和引用数据类型的区别。<span class="score">（6 分）</span></div>
+    <div class="lines"><div></div><div></div></div>
+    <details><summary>查看参考答案</summary><div class="ans">
+      <p><span class="k">① 存储内容不同（3 分）</span>：基本类型变量直接存<b>值</b>；引用类型变量存的是<b>对象的地址</b>，通过地址找到堆中的对象。</p>
+      <p><span class="k">② 内存位置与默认值不同（3 分）</span>：基本类型在栈上，有默认值（int 为 0）；引用类型对象在堆上，默认值为 <code>null</code>。</p>
+      <p style="color:#7a8794;font-size:12.5px">评分提示：写出「基本类型存值 / 引用类型存地址」+「栈与堆」两个关键词基本满分。</p>
+    </div></details>
+  </div>
+
+  <h2>三、编程题<span class="cnt">10 分</span></h2>
+
+  <div class="q">
+    <div class="stem"><span class="no">1.</span>定义一个方法，求 1 到 n 的累加和。<br>
+      输入：10　输出：55　　考察点：循环 + 方法定义 + 返回值<span class="score">（10 分）</span></div>
+    <details><summary>查看参考实现</summary><div class="ans">
+      <pre class="codeblock"><code>public class SumDemo {
+    public static void main(String[] args) {
+        System.out.println(sum(10));   // 55
+    }
+
+    public static int sum(int n) {
+        int total = 0;
+        for (int i = 1; i &lt;= n; i++) {
+            total += i;
+        }
+        return total;
+    }
+}</code></pre>
+      <p style="color:#7a8794;font-size:12.5px">考察点：方法签名（static + 返回值 + 参数）、循环边界 <code>&lt;=</code>、累加变量初始化。</p>
+    </div></details>
+  </div>
+
+  <footer>
+    本页为示例，非真实试卷。<br>
+    生成时间：2026-12-04
+  </footer>
+
+</div>
+</body>
+</html>

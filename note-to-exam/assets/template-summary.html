@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<!--
+  TEMPLATE: knowledge summary (Doc 1)
+  用法：复制本文件，替换 {TITLE} / {SUBTITLE} / 目录项 / 各节内容，删掉本注释。
+  规则见 references/doc-types.md → Doc 1。
+  必含：目录锚点、每节 .lead 一句话结论、至少 3 个对比表格、.warn 易错块、末尾串联节。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{TITLE}</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    background: #f5f6f8; color: #222; margin: 0;
+    padding: 24px 16px 64px; line-height: 1.8; font-size: 15px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; background: #fff; padding: 38px 44px 52px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+
+  h1 { font-size: 25px; color: #1f4e79; margin: 0 0 6px; }
+  .sub { color: #6b7a89; font-size: 13.5px; margin-bottom: 26px; padding-bottom: 16px; border-bottom: 1px solid #e6ebf0; }
+
+  h2 {
+    font-size: 19px; color: #fff; background: #2b5c8a;
+    margin: 40px 0 16px; padding: 8px 16px; border-radius: 3px;
+    page-break-after: avoid;
+  }
+  h2 .day { font-size: 12.5px; font-weight: normal; opacity: .82; margin-left: 10px; }
+  h3 { font-size: 16px; color: #1f4e79; margin: 24px 0 8px; padding-left: 10px; border-left: 4px solid #7fa8c9; page-break-after: avoid; }
+
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0; padding-left: 24px; }
+  li { margin: 4px 0; }
+
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 13.8px; page-break-inside: avoid; }
+  th, td { border: 1px solid #dde3ea; padding: 8px 11px; text-align: left; vertical-align: top; }
+  th { background: #f2f6fa; color: #1f4e79; font-weight: 600; }
+  tr:nth-child(even) td { background: #fbfcfd; }
+
+  code {
+    font-family: Consolas, "Courier New", monospace; font-size: 13px;
+    background: #eef2f6; color: #b03a2e; border-radius: 3px; padding: 1px 5px;
+  }
+
+  .lead { background: #f4f8fc; border-left: 4px solid #2b5c8a; padding: 10px 16px; margin: 12px 0 16px; font-size: 14px; color: #2c4257; }
+  .warn { background: #fdf4f3; border-left: 4px solid #c0392b; padding: 10px 16px; margin: 12px 0; font-size: 14px; color: #7a2e26; }
+  .tip  { background: #f5fbf7; border-left: 4px solid #2e7d4f; padding: 10px 16px; margin: 12px 0; font-size: 14px; color: #23543a; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  .card { border: 1px solid #e2e8ef; border-radius: 4px; padding: 12px 14px; font-size: 13.8px; background: #fcfdfe; }
+  .card h4 { margin: 0 0 6px; font-size: 14px; color: #1f4e79; }
+
+  .toc { background: #fafbfc; border: 1px solid #e2e8ef; padding: 14px 20px; margin: 0 0 10px; font-size: 14px; }
+  .toc b { color: #1f4e79; }
+  .toc ol { margin: 6px 0 0; padding-left: 22px; columns: 2; column-gap: 34px; }
+  .toc a { color: #2b5c8a; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0; font-size: 13.5px; }
+  .flow .node { background: #eaf1f7; border: 1px solid #c3d6e6; border-radius: 4px; padding: 6px 12px; color: #1f4e79; }
+  .flow .arrow { color: #8fa6b8; font-weight: bold; }
+
+  pre.codeblock {
+    background: #f6f8fa; border: 1px solid #e2e8ef; border-left: 3px solid #2b5c8a;
+    border-radius: 3px; padding: 12px 14px; overflow-x: auto;
+    font-family: Consolas, "Courier New", monospace; font-size: 13px; line-height: 1.6;
+    page-break-inside: avoid;
+  }
+  pre.codeblock code { background: none; color: #1f2d3d; padding: 0; font-size: 13px; }
+
+  footer { margin-top: 44px; padding-top: 16px; border-top: 1px dashed #d5dbe1; color: #8a8a8a; font-size: 12.5px; }
+
+  @media print {
+    body { background: #fff; padding: 0; font-size: 10.5pt; }
+    .wrap { box-shadow: none; padding: 0; max-width: 100%; }
+    h2 { background: #2b5c8a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { margin: 14mm; }
+  }
+  @media (max-width: 700px) {
+    .wrap { padding: 22px 18px 34px; }
+    .grid { grid-template-columns: 1fr; }
+    .toc ol { columns: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>{TITLE}</h1>
+  <div class="sub">{SUBTITLE}<br>
+  一句话说明这份文档的整理角度（例如：不是笔记复制，而是把散点串成一条链路）。</div>
+
+  <div class="toc">
+    <b>目录</b>
+    <ol>
+      <li><a href="#s1">第一节标题</a></li>
+      <li><a href="#s2">第二节标题</a></li>
+    </ol>
+  </div>
+
+  <!-- 每节复制这一块，改 id / day / 内容 -->
+  <h2 id="s1">一、章节标题<span class="day">Day51</span></h2>
+
+  <div class="lead">
+    <b>一句话结论：</b>把这一节最重要的判断压成一句，读者只读这句也能拿到主干。
+  </div>
+
+  <h3>1.1 小节标题</h3>
+  <p>解释「为什么」，而不是重复「是什么」。补充的是因果推理，不是新知识点。</p>
+
+  <table>
+    <tr><th style="width:26%">对比维度</th><th>A 方案</th><th>B 方案</th></tr>
+    <tr><td>维度一</td><td>……</td><td>……</td></tr>
+    <tr><td>维度二</td><td>……</td><td>……</td></tr>
+  </table>
+
+  <div class="warn">
+    <b>易错点：</b>写「凭常识会答错」的地方，并给出正确理解。
+  </div>
+
+  <div class="tip">
+    <b>记忆钩子：</b>给一句好记的收束语或口诀。
+  </div>
+
+  <!-- 末尾必须有：串联 + 高频考点 + 建议路径 -->
+  <h2 id="s99">末节：全链路串联与高频考点</h2>
+  <div class="flow">
+    <span class="node">环节一</span><span class="arrow">→</span>
+    <span class="node">环节二</span><span class="arrow">→</span>
+    <span class="node">环节三</span>
+  </div>
+
+  <table>
+    <tr><th style="width:6%">#</th><th style="width:40%">考点</th><th>一句话答案</th></tr>
+    <tr><td>1</td><td>……</td><td>……</td></tr>
+  </table>
+
+  <!-- ================= 五个强制附录 ================= -->
+
+  <h2 id="apx">附录 A｜可能出的简答题<span class="day">按可能性排序</span></h2>
+  <table>
+    <tr><th style="width:38%">题目</th><th>答案要点（采分点）</th></tr>
+    <tr><td>简述 A 与 B 的区别</td><td>① 维度一；② 维度二；③ 维度三。关键词：……</td></tr>
+  </table>
+
+  <h2>附录 B｜可能出的填空题</h2>
+  <ol>
+    <li><code>int</code> 的取值范围是 <b>______</b> 到 2<sup>31</sup>-1。<span style="color:#2e7d4f">（答案：-2<sup>31</sup>）</span></li>
+    <li>Spring 中用 <b>______</b> 注解开启事务。<span style="color:#2e7d4f">（答案：@Transactional）</span></li>
+  </ol>
+  <div class="tip">填空题只挖会判分的关键词；答案用绿色紧跟其后，便于遮住自测。</div>
+
+  <h2>附录 C｜可能出的代码题</h2>
+  <p><b>题目：</b>需求描述 + 输入输出示例 + 考察点。</p>
+  <pre class="codeblock"><code>// 参考实现，可直接编译运行
+public class Demo {
+    public static void main(String[] args) {
+        // ...
+    }
+}</code></pre>
+
+  <h2>附录 D｜速查对照</h2>
+  <table>
+    <tr><th style="width:32%">API / 注解 / 命令</th><th>一句话说明</th></tr>
+    <tr><td><code>xxx</code></td><td>……</td></tr>
+  </table>
+
+  <h2>附录 E｜最容易答反的 10 条</h2>
+  <div class="warn">
+    <p><b>1.</b> ……</p>
+    <p><b>2.</b> ……</p>
+  </div>
+
+  <footer>
+    依据 {NOTES} 整理。生成时间：{DATE}
+  </footer>
+
+</div>
+</body>
+</html>

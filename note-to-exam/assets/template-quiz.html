@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!--
+  TEMPLATE: short-answer bank (Doc 3)
+  用法：复制本文件，按模块复制 <details> 块，替换题目与答案。删掉本注释。
+  规则见 references/doc-types.md → Doc 3。
+  答案必须写成「结论 + 2~4 个维度 + 区分点/加分点」，不是连续段落。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{TITLE}</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    background: #f5f6f8; color: #222; margin: 0;
+    padding: 24px 16px 60px; line-height: 1.78; font-size: 15px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; background: #fff; padding: 34px 40px 48px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+
+  h1 { font-size: 24px; color: #1f4e79; margin: 0 0 6px; }
+  .sub { color: #6b7a89; font-size: 13.5px; margin-bottom: 22px; }
+  h2 {
+    font-size: 18px; color: #2b5c8a; margin: 34px 0 10px;
+    padding-bottom: 7px; border-bottom: 2px solid #dce6f0;
+    page-break-after: avoid;
+  }
+  h2 .cnt { font-size: 12px; color: #8a97a5; font-weight: normal; margin-left: 8px; }
+
+  .howto {
+    background: #f4f8fc; border-left: 4px solid #2b5c8a;
+    padding: 13px 17px; margin: 0 0 24px; font-size: 14px; color: #33475b;
+  }
+  .howto b { color: #1f4e79; }
+  .howto ol { margin: 6px 0 0 18px; padding: 0; }
+  .howto li { margin: 3px 0; }
+
+  details { border: 1px solid #e2e8ef; border-radius: 4px; margin: 9px 0; background: #fff; }
+  details[open] { border-color: #b9d2e8; background: #fcfdff; }
+  summary {
+    cursor: pointer; padding: 11px 15px 11px 40px;
+    position: relative; list-style: none; font-size: 14.5px; background: #fafbfc;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "\25B8"; position: absolute; left: 15px; top: 11px; color: #2b5c8a; font-size: 13px; }
+  details[open] summary::before { content: "\25BE"; }
+  details[open] summary { background: #f0f6fb; border-bottom: 1px solid #e2e8ef; }
+  summary:hover { background: #eff5fa; }
+
+  .no { color: #2b5c8a; font-weight: 700; margin-right: 7px; }
+  .q { color: #1f2d3d; font-weight: 600; }
+  .star { color: #c0392b; font-size: 12px; margin-left: 7px; letter-spacing: 1px; white-space: nowrap; }
+
+  .ans { padding: 13px 17px 15px 40px; font-size: 14px; color: #23543a; background: #f5fbf7; border-left: 3px solid #2e7d4f; }
+  .ans p { margin: 7px 0; }
+  .ans .h { color: #1e5a35; font-weight: 700; }
+  .ans ul, .ans ol { margin: 6px 0; padding-left: 22px; }
+  .ans li { margin: 3px 0; }
+  .ans table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 6px 0; }
+  .ans th, .ans td { border: 1px solid #cfe0dc; padding: 5px 8px; }
+  .ans th { background: #eaf4ee; }
+
+  code {
+    font-family: Consolas, "Courier New", monospace; font-size: 12.8px;
+    background: #eef2f6; color: #b03a2e; border-radius: 3px; padding: 1px 5px;
+  }
+  .ans code { background: #e6f2ea; color: #1e5a35; }
+  .key { background: #fff3cd; padding: 0 2px; }
+  .warn { color: #c0392b; font-weight: 600; }
+
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px dashed #d5dbe1; color: #8a8a8a; font-size: 12.5px; }
+
+  @media print {
+    body { background: #fff; padding: 0; font-size: 11pt; }
+    .wrap { box-shadow: none; padding: 0; max-width: 100%; }
+    details { display: block; border: 0; margin: 14px 0; page-break-inside: avoid; }
+    details > .ans { display: none; }
+    summary { background: #fff; padding-left: 22px; }
+    summary::before { content: ""; }
+    .howto { border: 1px solid #ccc; background: #fff; }
+    @page { margin: 16mm; }
+  }
+  @media (max-width: 700px) {
+    .wrap { padding: 20px 16px 34px; }
+    .ans { padding-left: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>{TITLE}</h1>
+  <div class="sub">{SUBTITLE}　|　{N} 题 · 答案默认折叠</div>
+
+  <div class="howto">
+    <b>怎么用</b>
+    <ol>
+      <li><b>口述，不要默读。</b>心里觉得会 ≠ 嘴上能讲清楚。每题先不看答案，出声讲 30 秒。</li>
+      <li><b>讲不下去就看答案，合上再讲一遍。</b>只看不重讲，等于没练。</li>
+      <li><b>★★★ 必须脱口而出</b>，★★ 能说清要点，★ 了解即可。</li>
+      <li>打印（Ctrl+P）自动隐藏答案，可当纸质题单。</li>
+    </ol>
+  </div>
+
+  <!-- 每个模块复制这一块 -->
+  <h2>A. 模块名<span class="cnt">N 题</span></h2>
+
+  <details>
+    <summary><span class="no">A1</span><span class="q">题目：用面试问法表述，例如「A 和 B 有什么区别？」</span><span class="star">★★★</span></summary>
+    <div class="ans">
+      <p><span class="h">结论</span>：先用一句话说到点上。</p>
+      <p><span class="h">① 维度一</span>：展开，关键处加粗。</p>
+      <p><span class="h">② 维度二</span>：展开，必要时用 <code>命令</code> 举例。</p>
+      <p><span class="h">③ 区分点</span>：说明容易混淆的地方，或补一个加分项。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="no">A2</span><span class="q">另一道题。</span><span class="star">★★</span></summary>
+    <div class="ans">
+      <p>短答案可以直接写成一段，但要保留加粗关键词。</p>
+    </div>
+  </details>
+
+  <footer>
+    依据 {NOTES} 整理。题目按面试常见问法改写，答案以笔记结论为准；<br>
+    标注「延伸」的内容为面试可能追问、笔记未展开的部分。生成时间：{DATE}
+  </footer>
+
+</div>
+</body>
+</html>
